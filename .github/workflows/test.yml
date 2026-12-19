@@ -1,0 +1,35 @@
+name: Self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run action with known values
+        id: cost
+        uses: ./
+        with:
+          provider: anthropic
+          model: claude-sonnet-4
+          input-tokens: '10000'
+          output-tokens: '2500'
+          cache-read-tokens: '500'
+          budget-usd: '1.00'
+          on-budget-exceeded: warn
+
+      - name: Check outputs
+        run: |
+          echo "Estimated cost: ${{ steps.cost.outputs.estimated-cost-usd }}"
+          echo "Total tokens: ${{ steps.cost.outputs.total-tokens }}"
+          echo "Over budget: ${{ steps.cost.outputs.over-budget }}"
+          test -n "${{ steps.cost.outputs.estimated-cost-usd }}"

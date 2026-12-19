@@ -1,0 +1,87 @@
+name: 'AI Cost Tracker (Python)'
+description: 'Track LLM/AI agent token usage and estimated cost in GitHub Actions (Python implementation).'
+author: 'Your Name'
+
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+
+inputs:
+  input-tokens:
+    description: 'Number of input / prompt tokens'
+    required: false
+    default: '0'
+  output-tokens:
+    description: 'Number of output / completion tokens'
+    required: false
+    default: '0'
+  cache-read-tokens:
+    description: 'Number of cache-read tokens (if available)'
+    required: false
+    default: '0'
+  cache-write-tokens:
+    description: 'Number of cache-write tokens (if available)'
+    required: false
+    default: '0'
+  provider:
+    description: 'Provider: anthropic | openai | google | other'
+    required: false
+    default: 'anthropic'
+  model:
+    description: 'Model identifier (e.g. claude-sonnet-4, gpt-4o, gemini-1.5-pro)'
+    required: false
+    default: 'claude-sonnet-4'
+  budget-usd:
+    description: 'Optional budget in USD. Action can warn or fail when exceeded.'
+    required: false
+  on-budget-exceeded:
+    description: 'Behavior when budget is exceeded: warn | fail'
+    required: false
+    default: 'warn'
+  post-pr-comment:
+    description: 'Whether to post or update a PR comment with the cost summary (true/false)'
+    required: false
+    default: 'false'
+  token-file:
+    description: 'Optional path to a JSON or JSONL file containing token usage data'
+    required: false
+  pricing-version:
+    description: 'Optional pricing table version pin (currently only "2026-12")'
+    required: false
+    default: '2026-12'
+
+outputs:
+  estimated-cost-usd:
+    description: 'Estimated cost in USD'
+    value: ${{ steps.run.outputs.estimated-cost-usd }}
+  total-tokens:
+    description: 'Sum of all token types'
+    value: ${{ steps.run.outputs.total-tokens }}
+  over-budget:
+    description: 'true if budget was exceeded, otherwise false'
+    value: ${{ steps.run.outputs.over-budget }}
+  summary-markdown:
+    description: 'Markdown summary'
+    value: ${{ steps.run.outputs.summary-markdown }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run AI Cost Tracker (Python)
+      id: run
+      shell: bash
+      working-directory: ${{ github.action_path }}/python
+      env:
+        INPUT_INPUT_TOKENS: ${{ inputs.input-tokens }}
+        INPUT_OUTPUT_TOKENS: ${{ inputs.output-tokens }}
+        INPUT_CACHE_READ_TOKENS: ${{ inputs.cache-read-tokens }}
+        INPUT_CACHE_WRITE_TOKENS: ${{ inputs.cache-write-tokens }}
+        INPUT_PROVIDER: ${{ inputs.provider }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_BUDGET_USD: ${{ inputs.budget-usd }}
+        INPUT_ON_BUDGET_EXCEEDED: ${{ inputs.on-budget-exceeded }}
+        INPUT_POST_PR_COMMENT: ${{ inputs.post-pr-comment }}
+        INPUT_TOKEN_FILE: ${{ inputs.token-file }}
+        INPUT_PRICING_VERSION: ${{ inputs.pricing-version }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python3 main.py

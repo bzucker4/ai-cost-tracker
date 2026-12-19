@@ -1,0 +1,65 @@
+name: 'AI Cost Tracker'
+description: 'Track LLM/AI agent token usage and estimated cost in GitHub Actions. Posts summaries and optional budget gates.'
+author: 'Your Name'
+
+branding:
+  icon: 'dollar-sign'
+  color: 'green'
+
+inputs:
+  input-tokens:
+    description: 'Number of input / prompt tokens'
+    required: false
+    default: '0'
+  output-tokens:
+    description: 'Number of output / completion tokens'
+    required: false
+    default: '0'
+  cache-read-tokens:
+    description: 'Number of cache-read tokens (if available)'
+    required: false
+    default: '0'
+  cache-write-tokens:
+    description: 'Number of cache-write tokens (if available)'
+    required: false
+    default: '0'
+  provider:
+    description: 'Provider: anthropic | openai | google | other'
+    required: false
+    default: 'anthropic'
+  model:
+    description: 'Model identifier (e.g. claude-sonnet-4, gpt-4o, gemini-1.5-pro)'
+    required: false
+    default: 'claude-sonnet-4'
+  budget-usd:
+    description: 'Optional budget in USD. Action can warn or fail when exceeded.'
+    required: false
+  on-budget-exceeded:
+    description: 'Behavior when budget is exceeded: warn | fail'
+    required: false
+    default: 'warn'
+  post-pr-comment:
+    description: 'Whether to post or update a PR comment with the cost summary (true/false)'
+    required: false
+    default: 'false'
+  token-file:
+    description: 'Optional path to a JSON or JSONL file containing token usage data'
+    required: false
+  pricing-version:
+    description: 'Optional pricing table version pin (currently only "2026-12")'
+    required: false
+    default: '2026-12'
+
+outputs:
+  estimated-cost-usd:
+    description: 'Estimated cost in USD (string, e.g. "0.0423")'
+  total-tokens:
+    description: 'Sum of all token types'
+  over-budget:
+    description: 'true if budget was exceeded, otherwise false'
+  summary-markdown:
+    description: 'Markdown summary suitable for job summaries or comments'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'

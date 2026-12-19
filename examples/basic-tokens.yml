@@ -1,0 +1,33 @@
+name: Basic token tracking example
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Simulate an agent step that produces token counts
+      - name: Fake agent step
+        id: agent
+        run: |
+          echo "input_tokens=12500" >> $GITHUB_OUTPUT
+          echo "output_tokens=3400" >> $GITHUB_OUTPUT
+
+      - name: Track AI cost
+        uses: your-username/ai-cost-tracker@v1
+        with:
+          provider: anthropic
+          model: claude-sonnet-4
+          input-tokens: ${{ steps.agent.outputs.input_tokens }}
+          output-tokens: ${{ steps.agent.outputs.output_tokens }}
+          post-pr-comment: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

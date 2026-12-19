@@ -1,0 +1,36 @@
+name: Python implementation example
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fake agent step
+        id: agent
+        run: |
+          echo "input_tokens=12500" >> $GITHUB_OUTPUT
+          echo "output_tokens=3400" >> $GITHUB_OUTPUT
+
+      # Using the composite Python action definition
+      - name: Track AI cost (Python)
+        uses: ./   # or your-username/ai-cost-tracker@v1 with the python entry
+        # For a pure Python run you can also invoke directly:
+        # run: python3 python/main.py
+        # after setting the INPUT_* environment variables.
+        with:
+          provider: anthropic
+          model: claude-sonnet-4
+          input-tokens: ${{ steps.agent.outputs.input_tokens }}
+          output-tokens: ${{ steps.agent.outputs.output_tokens }}
+          budget-usd: '0.50'
+          on-budget-exceeded: warn
+          post-pr-comment: true

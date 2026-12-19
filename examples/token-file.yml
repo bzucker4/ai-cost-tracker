@@ -1,0 +1,37 @@
+name: Track cost from token-usage artifact
+
+on:
+  workflow_run:
+    workflows: ["Your Agentic Workflow"]   # adjust to the workflow that produces the artifact
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # In a real setup you would download the artifact produced by the agent run
+      - name: Create sample token file
+        run: |
+          cat > token-usage.jsonl << EOF
+          {"input_tokens": 8200, "output_tokens": 2100, "cache_read_tokens": 1500}
+          {"input_tokens": 3100, "output_tokens": 900}
+          EOF
+
+      - name: Track AI cost from file
+        uses: your-username/ai-cost-tracker@v1
+        with:
+          token-file: token-usage.jsonl
+          provider: anthropic
+          model: claude-sonnet-4
+          budget-usd: '1.00'
+          on-budget-exceeded: warn
+          post-pr-comment: false

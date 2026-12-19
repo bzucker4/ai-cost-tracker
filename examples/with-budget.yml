@@ -1,0 +1,34 @@
+name: Cost tracking with budget gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fake agent step
+        id: agent
+        run: |
+          echo "input_tokens=45000" >> $GITHUB_OUTPUT
+          echo "output_tokens=12000" >> $GITHUB_OUTPUT
+
+      - name: Track AI cost (fail on overrun)
+        uses: your-username/ai-cost-tracker@v1
+        with:
+          provider: anthropic
+          model: claude-sonnet-4
+          input-tokens: ${{ steps.agent.outputs.input_tokens }}
+          output-tokens: ${{ steps.agent.outputs.output_tokens }}
+          budget-usd: '0.25'
+          on-budget-exceeded: fail
+          post-pr-comment: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
