@@ -8,7 +8,7 @@
 - Job summary + optional PR comment
 - Optional budget gate (`warn` or `fail`)
 - Dual implementation: Node.js (default) and Python (standard library only)
-- Versioned pricing tables for Anthropic, OpenAI, and Google (`2026-12`)
+- Versioned pricing tables for Anthropic, OpenAI, and Google (`2026-12`, `2027-01`)
 - JSON and JSONL token-file support
 - Machine-readable outputs for downstream steps
 

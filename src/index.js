@@ -204,7 +204,7 @@ async function run() {
       (core.getInput('post-pr-comment') || 'false').toLowerCase()
     );
     const tokenFile = core.getInput('token-file');
-    const pricingVersion = core.getInput('pricing-version') || '2026-12';
+    const pricingVersion = core.getInput('pricing-version');
 
     if (tokenFile) {
       const resolved = path.resolve(tokenFile);
@@ -251,7 +251,10 @@ async function run() {
       return;
     }
 
-    const { cost, modelUsed } = costResult;
+    const { cost, modelUsed, versionUsed } = costResult;
+    if (pricingVersion && pricingVersion !== versionUsed) {
+      core.warning(`Unknown pricing-version "${pricingVersion}"; using ${versionUsed}`);
+    }
     const costStr = cost.toFixed(4);
 
     let budget = null;
@@ -290,7 +293,7 @@ async function run() {
     summaryLines.push(
       '> Estimates use public list prices and may differ from your negotiated rates.'
     );
-    summaryLines.push(`> Pricing table version: ${pricingVersion}`);
+    summaryLines.push(`> Pricing table version: ${versionUsed}`);
 
     const summaryMarkdown = summaryLines.join('\n');
 

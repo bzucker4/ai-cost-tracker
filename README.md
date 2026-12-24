@@ -74,7 +74,7 @@ Most users should prefer the default Node.js entry point. Use the Python variant
 | `on-budget-exceeded` | No | `warn` | `warn` or `fail` |
 | `post-pr-comment` | No | `false` | Post / update a PR comment |
 | `token-file` | No | — | Path to JSON or JSONL token data |
-| `pricing-version` | No | `2026-12` | Pricing table version |
+| `pricing-version` | No | by date | Pricing table to pin: `2026-12` or `2027-01` |
 
 ## Outputs
 

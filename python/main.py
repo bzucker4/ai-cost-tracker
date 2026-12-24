@@ -537,7 +537,7 @@ def main() -> int:
             get_input("post-pr-comment", "false") or "false"
         ).lower() in ("true", "1", "yes")
         token_file = get_input("token-file")
-        pricing_version = get_input("pricing-version", "2026-12") or "2026-12"
+        pricing_version = get_input("pricing-version")
 
         if on_budget_exceeded not in ("warn", "fail"):
             log_warning(
@@ -582,6 +582,10 @@ def main() -> int:
             log_error(f"Cost calculation failed: {exc}")
             return 1
 
+        version_used = result["version_used"]
+        if pricing_version and pricing_version != version_used:
+            log_warning(f"Unknown pricing-version {pricing_version!r}; using {version_used}")
+
         cost = result["cost"]
         model_used = result["model_used"]
         cost_str = f"{cost:.4f}"
@@ -613,7 +617,7 @@ def main() -> int:
         lines.append(
             "> Estimates use public list prices and may differ from your negotiated rates."
         )
-        lines.append(f"> Pricing table version: {pricing_version}")
+        lines.append(f"> Pricing table version: {version_used}")
 
         summary_md = "\n".join(lines)
 

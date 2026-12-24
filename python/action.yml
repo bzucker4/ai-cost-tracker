@@ -46,9 +46,9 @@ inputs:
     description: 'Optional path to a JSON or JSONL file containing token usage data'
     required: false
   pricing-version:
-    description: 'Optional pricing table version pin (currently only "2026-12")'
+    description: 'Optional pricing table pin ("2026-12" or "2027-01"). Default: the table in effect on the run date'
     required: false
-    default: '2026-12'
+    default: ''
 
 outputs:
   estimated-cost-usd:

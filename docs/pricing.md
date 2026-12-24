@@ -2,7 +2,23 @@
 
 All cost calculations use public list prices. These are **estimates only**.
 
-## Current version: `2026-12`
+## Versions
+
+The Action uses the newest table in effect on the run date (UTC). Set `pricing-version` to pin one.
+
+- `2026-12`: the tables below.
+- `2027-01`: the same, with these Google changes:
+
+| Model | Input | Output | Cache read | Cache write |
+|-------|-------|--------|------------|-------------|
+| gemini-3.8-flash, gemini-3.6-flash | $1.50 | $7.50 | $0.15 | n/a |
+| gemini-4-carbon | $4.00 | $20.00 | $0.20 | $5.00 |
+| gemini-4-neon | $3.00 | $15.00 | $0.15 | $3.75 |
+| gemini-4-hydrogen | $1.50 | $7.50 | $0.075 | $1.875 |
+
+Google starts billing Gemini 4 cache writes on 2027-01-12.
+
+## Rates for `2026-12`
 
 Rates are expressed in **USD per 1 million tokens**, checked on 2026-12-24 against:
 
@@ -81,5 +97,4 @@ Rates are expressed in **USD per 1 million tokens**, checked on 2026-12-24 again
 - Some models or providers may fall back to default rates if an exact match is not present.
 - Rates are the standard tier for short prompts. Higher long-prompt rates are not applied: Claude Haiku 5.5 above 100K tokens (5x), OpenAI GPT-5.4 and newer (except GPT-5.4 mini) above 272K (2x input, 1.5x output), Gemini 3.1 Pro above 200K.
 - Anthropic cache writes use the 5-minute rate. Google cache storage is not included.
-- Gemini 3.6 Flash and 3.8 Flash rates double on 2027-01-01. Version `2026-12` keeps the December rates.
 - `input-tokens` must not include cached tokens. OpenAI and Google report cached tokens inside the input count, so subtract them first or they are counted twice.

@@ -30020,6 +30020,34 @@ const PRICING = {
   }
 };
 
+// 2027-01: same as 2026-12 except for Google.
+// Gemini 3.6/3.8 Flash rates double on 2027-01-01; Gemini 4 cache writes are billed from 2027-01-12.
+PRICING['2027-01'] = {
+  ...PRICING['2026-12'],
+  google: {
+    ...PRICING['2026-12'].google,
+    'gemini-4-carbon': { input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00 },
+    'gemini-4-neon': { input: 3.00, output: 15.00, cache_read: 0.15, cache_write: 3.75 },
+    'gemini-4-hydrogen': { input: 1.50, output: 7.50, cache_read: 0.075, cache_write: 1.875 },
+    'gemini-3.8-flash': { input: 1.50, output: 7.50, cache_read: 0.15, cache_write: 0.00 },
+    'gemini-3.6-flash': { input: 1.50, output: 7.50, cache_read: 0.15, cache_write: 0.00 },
+  }
+};
+
+/**
+ * Pick the pricing table: the pinned version if it exists, otherwise the
+ * newest table already in effect on the given date (UTC).
+ * @param {string} [pinned]
+ * @param {Date} [now]
+ * @returns {string}
+ */
+function resolveVersion(pinned, now = new Date()) {
+  if (pinned && Object.hasOwn(PRICING, pinned)) return pinned;
+  const month = now.toISOString().slice(0, 7);
+  const versions = Object.keys(PRICING).sort();
+  return versions.filter((v) => v <= month).pop() || versions[0];
+}
+
 /**
  * Calculate estimated cost in USD.
  * @param {object} opts
@@ -30030,7 +30058,7 @@ const PRICING = {
  * @param {number} [opts.cacheReadTokens]
  * @param {number} [opts.cacheWriteTokens]
  * @param {string} [opts.pricingVersion]
- * @returns {{ cost: number, rate: object, modelUsed: string }}
+ * @returns {{ cost: number, rate: object, modelUsed: string, versionUsed: string }}
  */
 function calculateCost({
   provider = 'anthropic',
@@ -30039,9 +30067,10 @@ function calculateCost({
   outputTokens = 0,
   cacheReadTokens = 0,
   cacheWriteTokens = 0,
-  pricingVersion = '2026-12'
+  pricingVersion = ''
 } = {}) {
-  const versionTable = PRICING[pricingVersion] || PRICING['2026-12'];
+  const versionUsed = resolveVersion(pricingVersion);
+  const versionTable = PRICING[versionUsed];
   const providerTable = versionTable[String(provider).toLowerCase()] || versionTable.other;
   const rates = providerTable[model] || providerTable.default;
 
@@ -30054,12 +30083,14 @@ function calculateCost({
   return {
     cost: Number(cost.toFixed(6)),
     rate: rates,
-    modelUsed: providerTable[model] ? model : `${model} (fallback rates)`
+    modelUsed: providerTable[model] ? model : `${model} (fallback rates)`,
+    versionUsed
   };
 }
 
 module.exports = {
   calculateCost,
+  resolveVersion,
   PRICING
 };
 
@@ -32183,7 +32214,7 @@ async function run() {
       (core.getInput('post-pr-comment') || 'false').toLowerCase()
     );
     const tokenFile = core.getInput('token-file');
-    const pricingVersion = core.getInput('pricing-version') || '2026-12';
+    const pricingVersion = core.getInput('pricing-version');
 
     if (tokenFile) {
       const resolved = path.resolve(tokenFile);
@@ -32230,7 +32261,10 @@ async function run() {
       return;
     }
 
-    const { cost, modelUsed } = costResult;
+    const { cost, modelUsed, versionUsed } = costResult;
+    if (pricingVersion && pricingVersion !== versionUsed) {
+      core.warning(`Unknown pricing-version "${pricingVersion}"; using ${versionUsed}`);
+    }
     const costStr = cost.toFixed(4);
 
     let budget = null;
@@ -32269,7 +32303,7 @@ async function run() {
     summaryLines.push(
       '> Estimates use public list prices and may differ from your negotiated rates.'
     );
-    summaryLines.push(`> Pricing table version: ${pricingVersion}`);
+    summaryLines.push(`> Pricing table version: ${versionUsed}`);
 
     const summaryMarkdown = summaryLines.join('\n');
 

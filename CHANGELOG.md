@@ -5,7 +5,7 @@
 ### Added
 - Initial release of AI Cost Tracker GitHub Action
 - Support for explicit token inputs and JSON/JSONL token files
-- Pricing tables for Anthropic, OpenAI, and Google (version `2026-12`)
+- Pricing tables for Anthropic, OpenAI, and Google (versions `2026-12` and `2027-01`, chosen by run date unless pinned)
 - Model coverage for current Claude, GPT and Gemini models, checked against official price lists on 2026-12-24
 - Job summary reporting
 - Optional PR comment (create or update)

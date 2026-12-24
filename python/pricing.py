@@ -7,6 +7,7 @@ Treat these as estimates only.
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any, TypedDict
 
 
@@ -25,6 +26,7 @@ class CostResult(TypedDict):
     cost: float
     rate: RateDict
     model_used: str
+    version_used: str
 
 
 PRICING: dict[str, Any] = {
@@ -114,6 +116,32 @@ PRICING: dict[str, Any] = {
     }
 }
 
+# 2027-01: same as 2026-12 except for Google.
+# Gemini 3.6/3.8 Flash rates double on 2027-01-01; Gemini 4 cache writes are billed from 2027-01-12.
+PRICING["2027-01"] = {
+    **PRICING["2026-12"],
+    "google": {
+        **PRICING["2026-12"]["google"],
+        "gemini-4-carbon": {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00},
+        "gemini-4-neon": {"input": 3.00, "output": 15.00, "cache_read": 0.15, "cache_write": 3.75},
+        "gemini-4-hydrogen": {"input": 1.50, "output": 7.50, "cache_read": 0.075, "cache_write": 1.875},
+        "gemini-3.8-flash": {"input": 1.50, "output": 7.50, "cache_read": 0.15, "cache_write": 0.00},
+        "gemini-3.6-flash": {"input": 1.50, "output": 7.50, "cache_read": 0.15, "cache_write": 0.00},
+    },
+}
+
+
+def resolve_version(pinned: str = "", now: datetime | None = None) -> str:
+    """
+    Pick the pricing table: the pinned version if it exists, otherwise the
+    newest table already in effect on the given date (UTC).
+    """
+    if pinned in PRICING:
+        return pinned
+    month = (now or datetime.now(timezone.utc)).strftime("%Y-%m")
+    versions = sorted(PRICING)
+    return max((v for v in versions if v <= month), default=versions[0])
+
 
 def calculate_cost(
     *,
@@ -123,7 +151,7 @@ def calculate_cost(
     output_tokens: int = 0,
     cache_read_tokens: int = 0,
     cache_write_tokens: int = 0,
-    pricing_version: str = "2026-12",
+    pricing_version: str = "",
 ) -> CostResult:
     """
     Estimate cost in USD from token counts and a versioned pricing table.
@@ -137,7 +165,7 @@ def calculate_cost(
     input_tokens, output_tokens, cache_read_tokens, cache_write_tokens:
         Token counts (non-negative integers).
     pricing_version:
-        Key into the ``PRICING`` table (currently ``"2026-12"``).
+        Key into the ``PRICING`` table. Empty or unknown picks the table by date.
 
     Returns
     -------
@@ -145,7 +173,8 @@ def calculate_cost(
         ``cost`` (float, USD), ``rate`` (the rate dict used), and
         ``model_used`` (the model name or a fallback indicator).
     """
-    version_table = PRICING.get(pricing_version) or PRICING["2026-12"]
+    version_used = resolve_version(pricing_version)
+    version_table = PRICING[version_used]
     provider_key = provider.lower()
     provider_table = version_table.get(provider_key) or version_table["other"]
     rates: RateDict = provider_table.get(model) or provider_table["default"]
@@ -162,4 +191,5 @@ def calculate_cost(
         "cost": round(cost, 6),
         "rate": rates,
         "model_used": model_used,
+        "version_used": version_used,
     }
