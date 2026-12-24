@@ -19,7 +19,7 @@
   uses: bzucker4/ai-cost-tracker@v1
   with:
     provider: anthropic
-    model: claude-sonnet-4
+    model: claude-sonnet-5-6
     input-tokens: ${{ steps.agent.outputs.input_tokens }}
     output-tokens: ${{ steps.agent.outputs.output_tokens }}
     budget-usd: '0.50'

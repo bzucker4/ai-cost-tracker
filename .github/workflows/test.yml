@@ -17,7 +17,7 @@ jobs:
         uses: ./
         with:
           provider: anthropic
-          model: claude-sonnet-4
+          model: claude-sonnet-5-6
           input-tokens: '10000'
           output-tokens: '2500'
           cache-read-tokens: '500'
@@ -43,5 +43,5 @@ jobs:
 
       - name: Check both implementations agree
         run: |
-          test "${{ steps.cost.outputs.estimated-cost-usd }}" = "0.0677"
+          test "${{ steps.cost.outputs.estimated-cost-usd }}" = "0.0450"
           test "${{ steps.pycost.outputs.estimated-cost-usd }}" = "${{ steps.cost.outputs.estimated-cost-usd }}"

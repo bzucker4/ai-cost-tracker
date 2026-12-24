@@ -528,7 +528,7 @@ def main() -> int:
         )
 
         provider = (get_input("provider", "anthropic") or "anthropic").lower()
-        model = get_input("model", "claude-sonnet-4") or "claude-sonnet-4"
+        model = get_input("model", "claude-sonnet-5-6") or "claude-sonnet-5-6"
         budget_raw = get_input("budget-usd")
         on_budget_exceeded = (
             get_input("on-budget-exceeded", "warn") or "warn"

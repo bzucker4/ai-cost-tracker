@@ -34,7 +34,7 @@ Both share the same inputs, outputs, pricing tables, and behaviour.
   uses: bzucker4/ai-cost-tracker@v1
   with:
     provider: anthropic
-    model: claude-sonnet-4
+    model: claude-sonnet-5-6
     input-tokens: ${{ steps.agent.outputs.input_tokens }}
     output-tokens: ${{ steps.agent.outputs.output_tokens }}
     budget-usd: '0.50'
@@ -51,7 +51,7 @@ Both share the same inputs, outputs, pricing tables, and behaviour.
   uses: bzucker4/ai-cost-tracker/python@v1
   with:
     provider: anthropic
-    model: claude-sonnet-4
+    model: claude-sonnet-5-6
     input-tokens: ${{ steps.agent.outputs.input_tokens }}
     output-tokens: ${{ steps.agent.outputs.output_tokens }}
     budget-usd: '0.50'
@@ -69,7 +69,7 @@ Most users should prefer the default Node.js entry point. Use the Python variant
 | `cache-read-tokens` | No | `0` | Cache-read tokens |
 | `cache-write-tokens` | No | `0` | Cache-write tokens |
 | `provider` | No | `anthropic` | `anthropic`, `openai`, `google`, or `other` |
-| `model` | No | `claude-sonnet-4` | Model identifier |
+| `model` | No | `claude-sonnet-5-6` | Model identifier |
 | `budget-usd` | No | — | Optional USD budget |
 | `on-budget-exceeded` | No | `warn` | `warn` or `fail` |
 | `post-pr-comment` | No | `false` | Post / update a PR comment |

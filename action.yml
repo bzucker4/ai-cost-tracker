@@ -28,9 +28,9 @@ inputs:
     required: false
     default: 'anthropic'
   model:
-    description: 'Model identifier (e.g. claude-sonnet-4, gpt-4o, gemini-1.5-pro)'
+    description: 'Model identifier (e.g. claude-sonnet-5-6, gpt-6.2-sol, gemini-4-hydrogen)'
     required: false
-    default: 'claude-sonnet-4'
+    default: 'claude-sonnet-5-6'
   budget-usd:
     description: 'Optional budget in USD. Action can warn or fail when exceeded.'
     required: false

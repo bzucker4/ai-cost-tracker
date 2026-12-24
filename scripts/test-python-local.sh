@@ -10,7 +10,7 @@ INPUT_INPUT_TOKENS=10000 \
 INPUT_OUTPUT_TOKENS=2500 \
 INPUT_CACHE_READ_TOKENS=500 \
 INPUT_PROVIDER=anthropic \
-INPUT_MODEL=claude-sonnet-4 \
+INPUT_MODEL=claude-sonnet-5-6 \
 INPUT_BUDGET_USD=1.00 \
 INPUT_ON_BUDGET_EXCEEDED=warn \
 INPUT_POST_PR_COMMENT=false \
@@ -22,7 +22,7 @@ echo "==> Test 2: over budget (should warn, exit 0)"
 INPUT_INPUT_TOKENS=200000 \
 INPUT_OUTPUT_TOKENS=50000 \
 INPUT_PROVIDER=anthropic \
-INPUT_MODEL=claude-sonnet-4 \
+INPUT_MODEL=claude-sonnet-5-6 \
 INPUT_BUDGET_USD=0.10 \
 INPUT_ON_BUDGET_EXCEEDED=warn \
 python3 main.py
@@ -34,7 +34,7 @@ set +e
 INPUT_INPUT_TOKENS=200000 \
 INPUT_OUTPUT_TOKENS=50000 \
 INPUT_PROVIDER=anthropic \
-INPUT_MODEL=claude-sonnet-4 \
+INPUT_MODEL=claude-sonnet-5-6 \
 INPUT_BUDGET_USD=0.10 \
 INPUT_ON_BUDGET_EXCEEDED=fail \
 python3 main.py
@@ -54,7 +54,7 @@ cat > "$tmp" <<'EOF'
 EOF
 INPUT_TOKEN_FILE="$tmp" \
 INPUT_PROVIDER=openai \
-INPUT_MODEL=gpt-4o \
+INPUT_MODEL=gpt-6.2-sol \
 python3 main.py
 rm -f "$tmp"
 echo
@@ -67,7 +67,7 @@ cat > "$tmp" <<'EOF'
 EOF
 INPUT_TOKEN_FILE="$tmp" \
 INPUT_PROVIDER=anthropic \
-INPUT_MODEL=claude-haiku-4 \
+INPUT_MODEL=claude-haiku-5-5 \
 python3 main.py
 rm -f "$tmp"
 echo

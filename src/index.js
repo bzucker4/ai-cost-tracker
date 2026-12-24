@@ -193,7 +193,7 @@ async function run() {
     let cacheWriteTokens = safeInt(core.getInput('cache-write-tokens'), 'cache-write-tokens');
 
     const provider = (core.getInput('provider') || 'anthropic').toLowerCase();
-    const model = core.getInput('model') || 'claude-sonnet-4';
+    const model = core.getInput('model') || 'claude-sonnet-5-6';
     const budgetUsd = core.getInput('budget-usd');
     let onBudgetExceeded = (core.getInput('on-budget-exceeded') || 'warn').toLowerCase();
     if (onBudgetExceeded !== 'warn' && onBudgetExceeded !== 'fail') {
