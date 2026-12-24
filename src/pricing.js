@@ -160,7 +160,7 @@ function calculateCost({
   };
 }
 
-module.exports = {
+export {
   calculateCost,
   resolveVersion,
   PRICING

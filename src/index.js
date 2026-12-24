@@ -1,8 +1,8 @@
-const core = require('@actions/core');
-const github = require('@actions/github');
-const fs = require('fs');
-const path = require('path');
-const { calculateCost } = require('./pricing');
+import * as core from '@actions/core';
+import * as github from '@actions/github';
+import fs from 'node:fs';
+import path from 'node:path';
+import { calculateCost } from './pricing.js';
 
 /**
  * Best-effort conversion to a non-negative integer.

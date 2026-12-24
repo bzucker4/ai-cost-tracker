@@ -2,6 +2,7 @@
   "name": "ai-cost-tracker",
   "version": "1.0.0",
   "description": "GitHub Action to track LLM/AI agent token usage and estimated cost",
+  "type": "module",
   "main": "src/index.js",
   "scripts": {
     "build": "ncc build src/index.js -o dist --license licenses.txt",
@@ -20,8 +21,8 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/github": "^6.0.0"
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
   },
   "engines": {
     "node": ">=20"
