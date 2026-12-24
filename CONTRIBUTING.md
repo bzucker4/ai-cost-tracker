@@ -5,9 +5,10 @@ Thank you for considering a contribution to AI Cost Tracker.
 ## Development setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-cost-tracker.git
+git clone https://github.com/bzucker4/ai-cost-tracker.git
 cd ai-cost-tracker
 npm install          # for the Node.js implementation
+npm run build        # rebuild dist/ after any change in src/, and commit it
 ```
 
 ### Local checks

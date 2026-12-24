@@ -22,8 +22,8 @@ Two equivalent implementations are provided:
 
 | Implementation | Entry point | Runtime | Notes |
 |----------------|-------------|---------|-------|
-| **Node.js** (default) | `action.yml` → `src/index.js` | Node 20 | Uses official `@actions/*` packages |
-| **Python** | `action-python.yml` → `python/main.py` | Python 3 (stdlib only) | Zero external dependencies |
+| **Node.js** (default) | `action.yml` → `dist/index.js` (built from `src/`) | Node 20 | Uses official `@actions/*` packages |
+| **Python** | `python/action.yml` → `python/main.py` | Python 3 (stdlib only) | Zero external dependencies |
 
 Both share the same inputs, outputs, pricing tables, and behaviour.
 
@@ -31,7 +31,7 @@ Both share the same inputs, outputs, pricing tables, and behaviour.
 
 ```yaml
 - name: Track AI cost
-  uses: your-username/ai-cost-tracker@v1
+  uses: bzucker4/ai-cost-tracker@v1
   with:
     provider: anthropic
     model: claude-sonnet-4
@@ -48,7 +48,7 @@ Both share the same inputs, outputs, pricing tables, and behaviour.
 
 ```yaml
 - name: Track AI cost (Python)
-  uses: your-username/ai-cost-tracker/action-python.yml@v1
+  uses: bzucker4/ai-cost-tracker/python@v1
   with:
     provider: anthropic
     model: claude-sonnet-4
@@ -119,12 +119,11 @@ When `post-pr-comment: true`, the workflow must grant `pull-requests: write` (or
 
 ## Publishing checklist
 
-1. Replace every `your-username` placeholder (README, examples, `FUNDING.yml`).
-2. Run `bash scripts/test-python-local.sh` and the workflow in `.github/workflows/test.yml`.
-3. Create the GitHub repository and push `main`.
-4. Create a release tag (e.g. `v1.0.0`). Consumers can then reference `@v1`.
-5. Optionally list the Action on the GitHub Marketplace (AI Assisted category is a good fit).
-6. Enable GitHub Sponsors and update `.github/FUNDING.yml`.
+1. Run `bash scripts/test-python-local.sh` and the workflow in `.github/workflows/test.yml`.
+2. Create the GitHub repository and push `main`.
+3. Create a release tag (e.g. `v1.0.0`). Consumers can then reference `@v1`.
+4. Optionally list the Action on the GitHub Marketplace (AI Assisted category is a good fit).
+5. Enable GitHub Sponsors and update `.github/FUNDING.yml`.
 
 ## Support & Sponsorship
 
@@ -132,7 +131,7 @@ This Action is free and open source (MIT).
 
 If it saves you time or money, consider sponsoring ongoing maintenance:
 
-- [GitHub Sponsors](https://github.com/sponsors/your-username) (preferred)
+- [GitHub Sponsors](https://github.com/sponsors/bzucker4) (preferred)
 - Buy Me a Coffee link can be added here
 
 Issues, feature requests, and pull requests are welcome.

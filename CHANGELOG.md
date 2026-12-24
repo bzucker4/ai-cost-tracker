@@ -11,7 +11,7 @@
 - Optional PR comment (create or update)
 - Optional budget gate (`warn` or `fail`)
 - Machine-readable outputs
-- Python implementation (`python/main.py` + `action-python.yml`) using only the standard library
+- Python implementation (`python/main.py` + `python/action.yml`) using only the standard library
 - Robust error handling in both Node.js and Python implementations
 - Strengthened type hints in Python (`TypedDict` for token counts and cost results)
 - Local Python smoke-test script (`scripts/test-python-local.sh`)

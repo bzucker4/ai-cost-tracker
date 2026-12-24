@@ -22,7 +22,7 @@ Then create the remote repository and push:
 
 ```bash
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/ai-cost-tracker.git
+git remote add origin https://github.com/bzucker4/ai-cost-tracker.git
 git push -u origin main
 
 # After verifying the self-test workflow:

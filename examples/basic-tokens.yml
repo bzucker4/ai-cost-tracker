@@ -22,7 +22,7 @@ jobs:
           echo "output_tokens=3400" >> $GITHUB_OUTPUT
 
       - name: Track AI cost
-        uses: your-username/ai-cost-tracker@v1
+        uses: bzucker4/ai-cost-tracker@v1
         with:
           provider: anthropic
           model: claude-sonnet-4

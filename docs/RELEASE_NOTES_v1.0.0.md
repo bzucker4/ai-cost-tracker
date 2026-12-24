@@ -16,7 +16,7 @@
 
 ```yaml
 - name: Track AI cost
-  uses: YOUR_USERNAME/ai-cost-tracker@v1
+  uses: bzucker4/ai-cost-tracker@v1
   with:
     provider: anthropic
     model: claude-sonnet-4
@@ -33,5 +33,4 @@ See the README for full inputs, outputs, and examples.
 ## Notes
 
 - Cost figures are estimates from public list prices.
-- Replace `YOUR_USERNAME` with the repository owner after publishing.
 - Sponsors and contributions are welcome.

@@ -22,7 +22,7 @@ jobs:
 
       # Using the composite Python action definition
       - name: Track AI cost (Python)
-        uses: ./   # or your-username/ai-cost-tracker@v1 with the python entry
+        uses: bzucker4/ai-cost-tracker/python@v1
         # For a pure Python run you can also invoke directly:
         # run: python3 python/main.py
         # after setting the INPUT_* environment variables.

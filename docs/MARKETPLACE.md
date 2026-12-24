@@ -26,12 +26,12 @@ Teams running AI agents in CI often have little visibility into spend until the 
 
 **Implementations**
 - Node.js (default) — `action.yml`
-- Python (stdlib only) — `action-python.yml`
+- Python (stdlib only) — `python/action.yml`
 
 **Important**  
 Costs are estimates based on public list prices and may differ from your negotiated rates.
 
 **Links**
-- Repository: https://github.com/YOUR_USERNAME/ai-cost-tracker
+- Repository: https://github.com/bzucker4/ai-cost-tracker
 - Documentation: see README.md
 - License: MIT

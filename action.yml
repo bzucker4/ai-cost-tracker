@@ -1,6 +1,6 @@
 name: 'AI Cost Tracker'
 description: 'Track LLM/AI agent token usage and estimated cost in GitHub Actions. Posts summaries and optional budget gates.'
-author: 'Your Name'
+author: 'bzucker4'
 
 branding:
   icon: 'dollar-sign'
@@ -62,4 +62,4 @@ outputs:
 
 runs:
   using: 'node20'
-  main: 'src/index.js'
+  main: 'dist/index.js'

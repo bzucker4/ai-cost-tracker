@@ -4,6 +4,7 @@
   "description": "GitHub Action to track LLM/AI agent token usage and estimated cost",
   "main": "src/index.js",
   "scripts": {
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
     "test": "node -e \"console.log('No automated tests yet – run the action in a workflow')\""
   },
   "keywords": [
@@ -24,5 +25,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.45.1"
   }
 }
