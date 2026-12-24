@@ -1,0 +1,23 @@
+name: PR comment test
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Node version creates the comment
+        uses: bzucker4/ai-cost-tracker@v1
+        with:
+          input-tokens: '10000'
+          output-tokens: '2500'
+          post-pr-comment: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Python version updates it
+        uses: bzucker4/ai-cost-tracker/python@v1
+        with:
+          input-tokens: '20000'
+          output-tokens: '5000'
+          post-pr-comment: true
